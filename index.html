@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riverte Resort Luxemburg | Investeer in uw eigen vakantiewoning</title>
+<meta name="description" content="Riverte Resort Luxemburg biedt u de unieke kans eigenaar te worden van een prachtig vakantieverblijf aan de rivier de Our, met een meerjarig gegarandeerd rendement van 9%.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Work+Sans:wght@400;600;700&display=swap');
+
+  :root {
+    --bg-cream: #F9F3ED;
+    --bg-dark: #513F28;
+    --cta: #DC825D;
+    --cta-hover: #C96E47;
+    --accent: #B9C159;
+    --text-primary: #39423A;
+    --border-sand: #E3DAC6;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 16px;
+    color: var(--text-primary);
+    background: var(--bg-cream);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 { font-family: 'Lora', serif; line-height: 1.2; }
+
+  h1 { font-size: 42px; }
+  h2 { font-size: 32px; }
+  h3 { font-size: 24px; }
+
+  @media (min-width: 768px) {
+    h1 { font-size: 56px; }
+    h2 { font-size: 40px; }
+    h3 { font-size: 26px; }
+  }
+
+  @media (min-width: 1200px) {
+    h1 { font-size: 68px; }
+    h2 { font-size: 44px; }
+  }
+
+  img { max-width: 100%; display: block; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: scale(1.03); }
+
+  .btn-primary {
+    background: var(--cta);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--cta-hover); }
+
+  .btn-secondary {
+    background: transparent;
+    border: 2px solid var(--cta);
+    color: var(--cta);
+  }
+  .btn-secondary:hover { background: var(--cta); color: var(--white); }
+
+  .btn-ghost {
+    background: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+  }
+  .btn-ghost:hover { background: var(--white); color: var(--text-primary); }
+
+  /* Topbar */
+  #topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--bg-cream);
+    transition: box-shadow 0.2s ease;
+  }
+  #topbar.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  #topbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #topbar img.logo { height: 36px; }
+  #topbar .topbar-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  #topbar .btn { padding: 10px 22px; font-size: 14px; }
+
+  /* Hero */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    background-image: linear-gradient(90deg, rgba(57,66,58,0.65) 0%, rgba(0,0,0,0.2) 100%), url('https://cdn-cms.bookingexperts.com/media/4357/50/optimized.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+  }
+  #hero .hero-content {
+    max-width: 640px;
+    padding: 100px 24px 40px;
+    color: var(--white);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+  }
+  #hero h1 { color: var(--white); margin-bottom: 16px; }
+  #hero .subtitle { font-size: 18px; margin-bottom: 32px; color: var(--white); }
+  #hero .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+  #hero .trust-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  #hero .trust-row span { display: flex; align-items: center; gap: 8px; }
+  #hero .trust-row span svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* USP bar */
+  #usp {
+    background: var(--bg-dark);
+    color: var(--white);
+    padding: 48px 0;
+  }
+  #usp .usp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+  @media (min-width: 768px) {
+    #usp .usp-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  #usp .usp-item .icon { margin-bottom: 12px; display: flex; justify-content: center; }
+  #usp .usp-item .icon svg { width: 36px; height: 36px; }
+  #usp .usp-item p { font-weight: 600; }
+
+  /* Over het resort */
+  #over-resort { padding: 96px 0; }
+  #over-resort .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (min-width: 992px) {
+    #over-resort .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  #over-resort p.body-text { margin: 20px 0 28px; }
+  #over-resort ul { list-style: none; margin-bottom: 32px; }
+  #over-resort ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  #over-resort ul li .check { color: var(--accent); font-weight: 700; margin-top: 3px; }
+  #over-resort ul li .check svg { width: 20px; height: 20px; display: block; }
+  #over-resort .img-wrap img {
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Urgentie banner */
+  #urgentie {
+    background: var(--accent);
+    color: var(--text-primary);
+    padding: 40px 0;
+    text-align: center;
+  }
+  #urgentie p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #urgentie p svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+  /* Woningaanbod */
+  #aanbod { background: var(--bg-dark); color: var(--white); padding: 96px 0; }
+  #aanbod .section-heading { text-align: center; margin-bottom: 56px; }
+  #aanbod .section-heading h2 { color: var(--white); margin-bottom: 12px; }
+  #aanbod .section-heading p { color: var(--border-sand); font-size: 18px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  @media (min-width: 768px) {
+    .card-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .woning-card {
+    background: var(--white);
+    color: var(--text-primary);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+  }
+  .woning-card .img-wrap { position: relative; }
+  .woning-card img { width: 100%; height: 240px; object-fit: cover; }
+  .woning-card .badge-new {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--cta);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 50px;
+  }
+  .woning-card .card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .woning-card h3 { margin-bottom: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .pill {
+    background: var(--bg-cream);
+    border: 1px solid var(--border-sand);
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .woning-card .price {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .woning-card .btn { margin-top: auto; align-self: flex-start; }
+
+  /* Investeren */
+  #investeren { padding: 96px 0; }
+  #investeren .section-heading { text-align: center; margin-bottom: 56px; }
+  #investeren .section-heading p { color: var(--cta); font-size: 18px; margin-top: 12px; }
+  .invest-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  @media (min-width: 768px) {
+    .invest-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .invest-card {
+    background: var(--white);
+    border: 1px solid var(--border-sand);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+  }
+  .invest-card .icon { margin-bottom: 16px; color: var(--cta); display: flex; justify-content: center; }
+  .invest-card .icon svg { width: 44px; height: 44px; }
+  .invest-card h3 { margin-bottom: 12px; }
+  .kader {
+    background: var(--border-sand);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Evenementen */
+  #evenementen { padding: 96px 0; background: var(--bg-cream); }
+  .event-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  @media (min-width: 768px) {
+    .event-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .event-card {
+    background: var(--white);
+    border: 1px solid var(--border-sand);
+    border-radius: 12px;
+    padding: 32px;
+  }
+  .event-card h3 { color: var(--cta); margin-bottom: 16px; }
+  .event-card p { margin-bottom: 24px; }
+
+  /* Contact */
+  #contact { background: var(--bg-dark); color: var(--white); padding: 96px 0; }
+  #contact .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  @media (min-width: 992px) {
+    #contact .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  #contact h2 { color: var(--white); margin-bottom: 20px; }
+  #contact .contact-info { margin-top: 32px; }
+  #contact .contact-info p { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-weight: 500; }
+  #contact .contact-info p svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--accent); }
+
+  .form-wrap {
+    background: var(--white);
+    color: var(--text-primary);
+    border-radius: 12px;
+    padding: 32px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (min-width: 600px) {
+    .form-row.two-col { grid-template-columns: 1fr 1fr; }
+  }
+  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-sand);
+    border-radius: 8px;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 15px;
+    background: var(--bg-cream);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--cta);
+    outline-offset: 1px;
+  }
+  textarea { resize: vertical; min-height: 100px; }
+  .checkbox-row { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .checkbox-row input { width: auto; }
+  .checkbox-row label { margin-bottom: 0; font-weight: 500; }
+  .form-wrap .btn-primary { width: 100%; justify-content: center; margin-bottom: 16px; }
+  .disclaimer { font-size: 12px; color: #8a8a8a; }
+
+  /* Footer */
+  footer {
+    background: var(--text-primary);
+    color: var(--white);
+    padding: 64px 0 24px;
+  }
+  footer .logo { height: 32px; filter: brightness(0) invert(1); margin-bottom: 32px; }
+  footer .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+  @media (min-width: 768px) {
+    footer .footer-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  footer h4 { font-family: 'Work Sans', sans-serif; font-weight: 700; margin-bottom: 16px; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer a { color: var(--border-sand); text-decoration: none; transition: color 0.2s ease; }
+  footer a:hover { color: var(--cta); }
+  footer .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--border-sand);
+  }
+  footer .socials { display: flex; gap: 16px; }
+  footer .socials a { font-size: 20px; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header id="topbar">
+  <div class="container">
+    <img class="logo" src="https://cdn-cms.bookingexperts.com/uploads/theming/logo/image/22/29/Riverte.svg" alt="Riverte Resort Luxemburg logo">
+    <div class="topbar-actions">
+      <a href="#contact" class="btn btn-secondary" aria-label="Vraag de brochure aan">Brochure aanvragen</a>
+      <a href="#aanbod" class="btn btn-primary" aria-label="Bekijk het woningaanbod">Bekijk aanbod</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="badge">Verkoop fase 2 — beperkt aanbod</span>
+    <h1>Gloednieuw recreatief vastgoed in de Luxemburgse Ardennen</h1>
+    <p class="subtitle">Meerjarig gegarandeerd rendement van 9% | Eigen vakantieverblijf aan de rivier de Our</p>
+    <div class="hero-buttons">
+      <a href="#aanbod" class="btn btn-primary" aria-label="Bekijk het aanbod">Bekijk aanbod ↓</a>
+      <a href="#contact" class="btn btn-ghost" aria-label="Download de brochure">Download brochure</a>
+    </div>
+    <div class="trust-row">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg> Fase 1 volledig uitverkocht</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="15 6 21 6 21 12"/></svg> 9% gegarandeerd rendement</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3c-9 0-15 5-15 13 0 2.5 2 4.5 4.5 4.5C19 20.5 21 12 21 3z"/><path d="M10.5 20.5C11 15 14 10 21 6"/></svg> Direct aan de Our</span>
+    </div>
+  </div>
+</section>
+
+<!-- USP BALK -->
+<section id="usp">
+  <div class="container usp-grid">
+    <div class="usp-item"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></div><p>Eigen luxe vakantieplek</p></div>
+    <div class="usp-item"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="15 6 21 6 21 12"/></svg></div><p>9% vast rendement</p></div>
+    <div class="usp-item"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.6 7.6l-6.4 6.4a2.1 2.1 0 0 1-3-3l6.4-6.4a6 6 0 0 1 7.6-7.6z"/></svg></div><p>Volledig beheerd &amp; verhuurd</p></div>
+    <div class="usp-item"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-5"/><path d="M8 13a4 4 0 1 1 3-6.7A4 4 0 1 1 16 13H8z"/></svg></div><p>Natuur &amp; cultuur om de hoek</p></div>
+  </div>
+</section>
+
+<!-- OVER HET RESORT -->
+<section id="over-resort">
+  <div class="container grid-2">
+    <div>
+      <h2>Uw eigen vakantieplek in de Luxemburgse Ardennen</h2>
+      <p class="body-text">Riverte Resort Luxemburg biedt u de unieke kans eigenaar te worden van een prachtig vakantieverblijf in het noorden van Luxemburg. De ligging middenin de Luxemburgse Ardennen, in een groene vallei aan de rivier de Our, maakt deze plek bijzonder aantrekkelijk. Dankzij de directe nabijheid van Vianden en Clervaux profiteert u van een uitstekend verhuurpotentieel.</p>
+      <ul>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 9 17 20 6"/></svg></span> Gelegen in het hart van het Müllerthal</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 9 17 20 6"/></svg></span> Hoogwaardige afwerking — energielabel A+++</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 9 17 20 6"/></svg></span> Directe toegang tot wandel- en fietsroutes</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 9 17 20 6"/></svg></span> Meerjarig vast rendement van 9%</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 9 17 20 6"/></svg></span> Professionele verhuurorganisatie neemt alles uit handen</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" aria-label="Maak een vrijblijvende afspraak">Maak een vrijblijvende afspraak →</a>
+    </div>
+    <div class="img-wrap">
+      <img src="https://cdn-cms.bookingexperts.com/media/4357/44/optimized.jpg" alt="Riverte Resort Luxemburg vakantiewoning aan de rivier de Our" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- URGENTIE BANNER -->
+<section id="urgentie">
+  <div class="container">
+    <p><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg> Verkoop fase 2 gestart — Fase 1 in korte tijd volledig uitverkocht. Wacht niet te lang met het veiligstellen van uw kavel.</p>
+    <a href="#aanbod" class="btn btn-primary" aria-label="Bekijk de beschikbare woningen">Bekijk beschikbare woningen</a>
+  </div>
+</section>
+
+<!-- WONINGENAANBOD -->
+<section id="aanbod">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Onze vakantiewoningen</h2>
+      <p>Vier unieke lodges, elk met eigen karakter</p>
+    </div>
+    <div class="card-grid">
+
+      <article class="woning-card">
+        <div class="img-wrap">
+          <img src="https://cdn-cms.bookingexperts.com/media/4357/50/optimized.jpg" alt="Riverte Valley Lodge exterieur" loading="lazy">
+          <span class="badge-new">Nieuw</span>
+        </div>
+        <div class="card-body">
+          <h3>Riverte Valley Lodge</h3>
+          <div class="pills">
+            <span class="pill">4 personen</span>
+            <span class="pill">2 slaapkamers</span>
+            <span class="pill">1 badkamer</span>
+            <span class="pill">55 m²</span>
+          </div>
+          <p class="price">Vanaf €239.000,- excl. btw</p>
+          <a href="https://www.riverteresort-verkoop.nl/riverte-valley-lodge" class="btn btn-secondary" aria-label="Meer informatie over Riverte Valley Lodge">Meer informatie →</a>
+        </div>
+      </article>
+
+      <article class="woning-card">
+        <div class="img-wrap">
+          <img src="https://cdn-cms.bookingexperts.com/media/4355/8/optimized.jpg" alt="Riverte Wellness Lodge exterieur" loading="lazy">
+          <span class="badge-new">Nieuw</span>
+        </div>
+        <div class="card-body">
+          <h3>Riverte Wellness Lodge</h3>
+          <div class="pills">
+            <span class="pill">4 personen</span>
+            <span class="pill">2 slaapkamers</span>
+            <span class="pill">1 badkamer</span>
+            <span class="pill">55 m²</span>
+          </div>
+          <p class="price">Vanaf €255.000,- excl. btw</p>
+          <a href="https://www.riverteresort-verkoop.nl/riverte-wellness-lodge" class="btn btn-secondary" aria-label="Meer informatie over Riverte Wellness Lodge">Meer informatie →</a>
+        </div>
+      </article>
+
+      <article class="woning-card">
+        <div class="img-wrap">
+          <img src="https://cdn-cms.bookingexperts.com/media/4355/25/optimized.jpg" alt="Riverte Our Lodge exterieur" loading="lazy">
+          <span class="badge-new">Nieuw</span>
+        </div>
+        <div class="card-body">
+          <h3>Riverte Our Lodge</h3>
+          <div class="pills">
+            <span class="pill">4–6 personen</span>
+            <span class="pill">2 slaapkamers</span>
+            <span class="pill">2 badkamers</span>
+            <span class="pill">60 m²</span>
+          </div>
+          <p class="price">Vanaf €259.000,- excl. btw</p>
+          <a href="https://www.riverteresort-verkoop.nl/riverte-our-lodge-4-6-personen" class="btn btn-secondary" aria-label="Meer informatie over Riverte Our Lodge">Meer informatie →</a>
+        </div>
+      </article>
+
+      <article class="woning-card">
+        <div class="img-wrap">
+          <img src="https://cdn-cms.bookingexperts.com/media/4355/37/optimized.jpg" alt="Riverte Nature Lodge exterieur" loading="lazy">
+          <span class="badge-new">Nieuw</span>
+        </div>
+        <div class="card-body">
+          <h3>Riverte Nature Lodge</h3>
+          <div class="pills">
+            <span class="pill">4–6 personen</span>
+            <span class="pill">2 slaapkamers</span>
+            <span class="pill">2 badkamers</span>
+            <span class="pill">65 m²</span>
+          </div>
+          <p class="price">Vanaf €279.000,- excl. btw</p>
+          <a href="https://www.riverteresort-verkoop.nl/riverte-nature-lodge-4-6-personen" class="btn btn-secondary" aria-label="Meer informatie over Riverte Nature Lodge">Meer informatie →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- INVESTEREN -->
+<section id="investeren">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Van zorgeloos rendement tot eigen hideaway</h2>
+      <p>Kies de gebruiksvorm die bij u past</p>
+    </div>
+    <div class="invest-grid">
+      <div class="invest-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></div>
+        <h3>Eigen gebruik</h3>
+        <p>Geniet van uw eigen luxe vakantieplek middenin de Luxemburgse natuur.</p>
+      </div>
+      <div class="invest-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="15 6 21 6 21 12"/></svg></div>
+        <h3>Volledige verhuur</h3>
+        <p>Behaal een meerjarig vast rendement van 9% via onze verhuurorganisatie.</p>
+      </div>
+      <div class="invest-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.3-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.3L3 16"/><path d="M3 21v-5h5"/></svg></div>
+        <h3>Combinatie</h3>
+        <p>Combineer verhuur met eigen gebruik: profiteer van rendement én een eigen plek.</p>
+      </div>
+    </div>
+    <div class="kader">
+      Onze professionele verhuurorganisatie neemt alles uit handen — van reserveringen en gastontvangst tot dagelijks onderhoud en beheer.
+    </div>
+  </div>
+</section>
+
+<!-- EVENEMENTEN -->
+<section id="evenementen">
+  <div class="container">
+    <div class="event-grid">
+      <div class="event-card">
+        <h3>Informatiedag in Nederland — 4 juli</h3>
+        <p>Wil je alles weten over Riverte Resort Luxemburg, maar is de reis naar Luxemburg nu wat ver? Kom naar onze informatiedag en laat u inspireren en adviseren.</p>
+        <a href="#contact" class="btn btn-primary" aria-label="Aanmelden voor de informatiedag">Aanmelden →</a>
+      </div>
+      <div class="event-card">
+        <h3>Open dagen — 11 &amp; 12 juli</h3>
+        <p>Bezoek het resort zelf. Besluit u tijdens de open dagen een woning te kopen? Dan ontvangt u van ons twee elektrische fietsen helemaal gratis!</p>
+        <a href="#contact" class="btn btn-primary" aria-label="Aanmelden voor de open dagen">Aanmelden →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container grid-2">
+    <div>
+      <h2>Wij helpen u graag verder!</h2>
+      <p>Heeft u vragen over investeren in een vakantiewoning op Riverte Resort Luxemburg? Onze verkoopmakelaar helpt u graag bij het vinden van uw droomwoning.</p>
+      <div class="contact-info">
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3h3l1.5 5-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 5 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3z"/></svg> +31 85 107 03 00</p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> verkoop@riverteluxemburg.lu</p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.5 7-12.5A7 7 0 0 0 5 9.5C5 14.5 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.3"/></svg> Haaptstrooss 3, 9838 Eisenbach, Clervaux, Luxemburg</p>
+      </div>
+    </div>
+    <div class="form-wrap">
+      <form>
+        <div class="form-row">
+          <div>
+            <label for="aanhef">Aanhef</label>
+            <select id="aanhef" name="aanhef" required>
+              <option value="">Kies uw aanhef</option>
+              <option value="heer">De heer</option>
+              <option value="mevrouw">Mevrouw</option>
+              <option value="familie">Familie</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row two-col">
+          <div>
+            <label for="voornaam">Voornaam</label>
+            <input type="text" id="voornaam" name="voornaam" required autocomplete="given-name">
+          </div>
+          <div>
+            <label for="achternaam">Achternaam</label>
+            <input type="text" id="achternaam" name="achternaam" required autocomplete="family-name">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="email">E-mailadres</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="telefoon">Telefoonnummer</label>
+            <input type="tel" id="telefoon" name="telefoon" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="interesse">Interesse</label>
+            <select id="interesse" name="interesse" required>
+              <option value="">Kies uw interesse</option>
+              <option value="verhuur">Volledige verhuur</option>
+              <option value="eigen-gebruik">Eigen gebruik</option>
+              <option value="combinatie">Combinatie</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="bericht">Uw bericht (optioneel)</label>
+            <textarea id="bericht" name="bericht"></textarea>
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="nieuwsbrief" name="nieuwsbrief">
+          <label for="nieuwsbrief">Ja, ik wil me aanmelden voor de nieuwsbrief</label>
+        </div>
+        <button type="submit" class="btn btn-primary" aria-label="Verstuur uw aanvraag">Verstuur aanvraag →</button>
+        <p class="disclaimer">Let op: U belegt buiten AFM-toezicht. Geen vergunningplicht voor deze activiteit.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <img class="logo" src="https://cdn-cms.bookingexperts.com/uploads/theming/logo/image/22/29/Riverte.svg" alt="Riverte Resort Luxemburg logo">
+    <div class="footer-grid">
+      <div>
+        <h4>Navigatie</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#aanbod">Aanbod</a></li>
+          <li><a href="#investeren">Investeren</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Vakantiewoningen</h4>
+        <ul>
+          <li><a href="https://www.riverteresort-verkoop.nl/riverte-valley-lodge">Riverte Valley Lodge</a></li>
+          <li><a href="https://www.riverteresort-verkoop.nl/riverte-wellness-lodge">Riverte Wellness Lodge</a></li>
+          <li><a href="https://www.riverteresort-verkoop.nl/riverte-our-lodge-4-6-personen">Riverte Our Lodge</a></li>
+          <li><a href="https://www.riverteresort-verkoop.nl/riverte-nature-lodge-4-6-personen">Riverte Nature Lodge</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+31851070300">+31 85 107 03 00</a></li>
+          <li><a href="mailto:verkoop@riverteluxemburg.lu">verkoop@riverteluxemburg.lu</a></li>
+          <li>Haaptstrooss 3, 9838 Eisenbach, Clervaux, Luxemburg</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Riverte Resort Luxemburg | <a href="#">Privacybeleid</a></span>
+      <div class="socials">
+        <a href="https://www.facebook.com/profile.php?id=61586355129975" aria-label="Bezoek onze Facebookpagina" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/riverteresort/" aria-label="Bezoek onze Instagrampagina" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', function () {
+    var topbar = document.getElementById('topbar');
+    topbar.classList.toggle('scrolled', window.scrollY > 10);
+  });
+</script>
+
+</body>
+</html>
